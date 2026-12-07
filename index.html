@@ -19,7 +19,7 @@ canvas{image-rendering:pixelated;background:#000;max-width:100%;max-height:100%;
 #dU{left:51px;top:0}#dD{left:51px;bottom:0}#dL{left:0;top:51px}#dR{right:0;top:51px}
 #btnA{width:96px;height:96px;border-radius:50%;border:4px solid #7a1e1e;background:#c8372d;color:#fff;font-size:34px;font-weight:800;box-shadow:0 4px 0 #5c1512}
 #btnA:active,#dpad button:active,.on{filter:brightness(1.35)}
-#ov{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);z-index:5}
+#ov{position:fixed;inset:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);z-index:5}
 #ov.full{align-items:center;background:rgba(15,10,6,.93)}
 #panel{width:100%;max-width:640px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#fbf3df;color:#2a1d12;border:3px solid #b8860b;border-radius:14px 14px 0 0;padding:12px 14px 16px;font-size:17px;line-height:1.35}
 #ov.full #panel{border-radius:14px;max-height:96%}
@@ -43,14 +43,15 @@ details{margin:6px 0;font-size:15px;color:#4a3a2a}summary{font-weight:700}
 table.akte{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 10px}
 table.akte td,table.akte th{border:1px solid #b8a27a;padding:4px 6px;text-align:left}
 table.akte th{background:#efe2c0}
-.arrows{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:6px;justify-content:center;margin:8px 0}
+.arrows{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}
+.arrows button{height:64px}
 .arrows button{font-size:28px;border-radius:12px;border:2px solid #b8860b;background:#4a3423;color:#f3d58a}
-.big{font-size:60px;text-align:center;margin:4px 0;color:#7a1e2c;min-height:74px}
+.big{font-size:46px;line-height:1;text-align:center;margin:2px 0;color:#7a1e2c;min-height:50px}
 .bar{position:relative;height:38px;background:#3a2a1c;border-radius:9px;margin:10px 0;overflow:hidden}
 .zone{position:absolute;top:0;bottom:0;background:#4caf50}
 .mark{position:absolute;top:0;bottom:0;width:8px;background:#fff}
-.arena{position:relative;height:150px;border-radius:10px;border:2px solid #b8860b;background:linear-gradient(#cfe3f2 0 45%,#cbb894 45% 100%);overflow:hidden;margin:6px 0}
-.arena img{position:absolute;bottom:8px;height:104px;image-rendering:pixelated}
+.arena{position:relative;height:118px;border-radius:10px;border:2px solid #b8860b;background:linear-gradient(#cfe3f2 0 45%,#cbb894 45% 100%);overflow:hidden;margin:6px 0}
+.arena img{position:absolute;bottom:4px;height:88px;image-rendering:pixelated}
 #fD{left:16%}#fS{right:16%}
 .fbar{position:absolute;top:4px;font-size:14px;background:rgba(255,255,255,.8);padding:1px 6px;border-radius:6px;z-index:2}.fbar.l{left:4px;color:#7a1e2c}.fbar.r{right:4px;color:#333}
 #fx{position:absolute;top:34px;font-weight:900;font-size:26px;color:#c8372d;opacity:0;text-shadow:1px 1px 0 #fff}
@@ -70,7 +71,7 @@ table.akte th{background:#efe2c0}
  #pad>*{pointer-events:auto;opacity:.85}
  #dpad{width:132px;height:132px}#dpad button{width:46px;height:46px}#dU,#dD{left:43px}#dL,#dR{top:43px}
  #btnA{width:78px;height:78px}
- .arena{height:66px;margin:2px 0}.arena img{height:52px;bottom:2px}#panel{padding:6px 12px 8px}#fx{top:14px}.big{font-size:34px;min-height:40px;margin:0}.arrows{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,36px);gap:4px;margin:2px 0}.arrows button{font-size:20px}#panel h2{font-size:17px;margin:0 0 2px}.fmsg{min-height:18px}
+ .arena{height:66px;margin:2px 0}.arena img{height:52px;bottom:2px}#panel{padding:6px 12px 8px}#fx{top:14px}.big{font-size:34px;min-height:40px;margin:0}.arrows{gap:6px;margin:2px 0}.arrows button{font-size:20px;height:40px}#panel h2{font-size:17px;margin:0 0 2px}.fmsg{min-height:18px}
  #panel{font-size:15px;max-width:560px}.lat{font-size:18px}.btn{font-size:16px;min-height:40px;padding:8px 10px}
 }
 </style>
@@ -108,7 +109,7 @@ const AREAS=[
  {id:'g1',s:'tor',x:12,y:3,name:'Stadttor',gate:1,merk:{q:'Der Schreiber des Prätors notiert: e/ex und de antworten auf <b>woher?</b> Dahinter steht eine neue Form. Sie ist ein eigener Kasus, den es im Deutschen nicht gibt. Er heißt:',opts:[['Ablativ'],['Akkusativ','Den Akkusativ kennst du schon (wen oder was? / wohin?). tabernā, aedificio, Aventino sind neue Formen.'],['Nominativ','Der Nominativ ist das Subjekt (wer oder was?). Hier geht es um die Form nach e/ex und de.']],tab:'<b>UNDE? – Woher?</b> e / ex (aus), de (von … herab) stehen mit dem <b>Ablativ</b>.'},
   task:{q:'Öffne das Tor: Welche Form passt?',lat:'Davus ___ venit.',opts:[['e foro'],['e forum','forum wäre Nominativ oder Akkusativ. Nach e/ex steht der Ablativ: o-Deklination → -o.'],['e fori','Die Endung -i kennst du vom Nominativ Plural (servi). Der Ablativ der o-Deklination endet auf -o.']],vok:'forum – Marktplatz'}}]},
 {name:'Via Tabernarum',frage:1,rooms:{taberna:{name:'Taberna',bg:'bgL',start:{x:4.5,y:4.6},map:['#########','#########','#.......#','#.a.....#','#.....a.#','####.####','####x####'],ents:[
- {id:'h1',s:'haendler',x:4,y:2,name:'Händler Lucius',talk:['<div class="spk">Salve! Quis es? … Dave! Servus es, sed non taces – rogas!</div>Du willst wissen, was das für seltsame Formen sind, die du überall hörst? Tabernā, senatore, servis …','Das ist der <b>Ablativ</b>, unser sechster Fall. Ich handle mit Kaufleuten aus Germanien – und die staunen jedes Mal: <b>In ihrer Sprache gibt es ihn nicht!</b>','Die Germanen haben nur vier Fälle. Was wir mit dem Ablativ sagen, sagen sie mit einem kleinen Wort davor und dem <b>Dativ</b>: <i>cum amico</i> → „mit <u>dem</u> Freund“, <i>e tabernā</i> → „aus <u>dem</u> Gasthaus“.','Und wenn bei uns gar keine Präposition steht – <i>gladio pugnat</i> –, dann muss man im Deutschen eine dazudenken: „er kämpft <b>mit</b> dem Schwert“.'],task:{q:'Lucius fragt: Wie drückt man im Deutschen aus, was im Lateinischen der Ablativ sagt?',opts:[['mit einer Präposition und (meist) dem Dativ'],['mit dem Nominativ','Der Nominativ ist das Subjekt (wer oder was?). „mit dem Freund“, „aus dem Gasthaus“ – welcher Fall ist das?'],['gar nicht – man lässt es weg','Dann fehlt die Information! Das Deutsche braucht ein kleines Wort davor: mit, aus, von, in …']]},tab:'<b>Im Deutschen</b> gibt es keinen Ablativ. Dafür steht eine <b>Präposition + Dativ</b>: cum amico = mit dem Freund.',gift:5}]}},bg:'bg1',start:{x:1.5,y:5.5},map:['###############','###############','###############','#.....a...m...#','#.........m...#','#.............#','#..m......m.a.#','#.a....a..m...#','###############','###############','###############'],theme:{g:'#b9a48a',g2:'#ad977c',w:'#9a5b3c',w2:'#7c452b'},
+ {id:'h1',s:'haendler',x:4,y:2,name:'Händler Lucius',talk:['<div class="spk">Salve! Quis es? … Dave! Servus es, sed non taces – rogas!</div>Du willst wissen, was das für seltsame Formen sind, die du überall hörst? Tabernā, senatore, servis …','Das ist der <b>Ablativ</b>, unser fünfter Fall. Ich handle mit Kaufleuten aus Germanien – und die staunen jedes Mal: <b>In ihrer Sprache gibt es ihn nicht!</b>','Die Germanen haben nur vier Fälle. Was wir mit dem Ablativ sagen, sagen sie mit einem kleinen Wort davor und dem <b>Dativ</b>: <i>cum amico</i> → „mit <u>dem</u> Freund“, <i>e tabernā</i> → „aus <u>dem</u> Gasthaus“.','Und wenn bei uns gar keine Präposition steht – <i>gladio pugnat</i> –, dann muss man im Deutschen eine dazudenken: „er kämpft <b>mit</b> dem Schwert“.'],task:{q:'Lucius fragt: Wie drückt man im Deutschen aus, was im Lateinischen der Ablativ sagt?',opts:[['mit einer Präposition und (meist) dem Dativ'],['mit dem Nominativ','Der Nominativ ist das Subjekt (wer oder was?). „mit dem Freund“, „aus dem Gasthaus“ – welcher Fall ist das?'],['gar nicht – man lässt es weg','Dann fehlt die Information! Das Deutsche braucht ein kleines Wort davor: mit, aus, von, in …']]},tab:'<b>Im Deutschen</b> gibt es keinen Ablativ. Dafür steht eine <b>Präposition + Dativ</b>: cum amico = mit dem Freund.',gift:5}]}},bg:'bg1',start:{x:1.5,y:5.5},map:['###############','###############','###############','#.....a...m...#','#.........m...#','#.............#','#..m......m.a.#','#.a....a..m...#','###############','###############','###############'],theme:{g:'#b9a48a',g2:'#ad977c',w:'#9a5b3c',w2:'#7c452b'},
  intro:['Die Spur führt in die Straße der Gasthäuser. Hier wurden die Täter zuletzt gesehen.','In einer <b>Taberna</b> (▲) sitzt der Händler Lucius. Er kennt sich mit fremden Sprachen aus – frag ihn ruhig nach den seltsamen neuen Formen!','Neue Ermittlerfrage: <b>QUOCUM?</b> – Mit wem waren sie unterwegs?'],
  ents:[
  {id:'dL',s:'',x:5,y:2,name:'Taberna',door:'taberna'},
@@ -186,7 +187,7 @@ function fight(e,idx){return new Promise(res=>{if(S.fight==='aus'){res(true);ret
   const bad=()=>{S.hearts--;hud();beep(120,0.25,'sawtooth');anim(Sx,'lungeL');anim(D,'hurt');pow('AUA!',true);$('fmsg').textContent='Der Sicarius trifft dich!';bars();if(S.hearts<=0){anim(D,'ko');$('fmsg').textContent='Du bist erschöpft …';end(false);return true;}return false;};
   const pause=f=>{lock=true;setTimeout(()=>{lock=false;if(!over)f();},750);};
   if(idx%2===0){const AR=['▲','◀','▶','▼'];const round=()=>{const want=Math.floor(Math.random()*4);
-     $('fctl').innerHTML='<div>Der Sicarius greift an – weiche aus! Tippe den gezeigten Pfeil:</div><div class="big">'+AR[want]+'</div><div class="arrows"><span></span><button data-k="0">▲</button><span></span><button data-k="1">◀</button><span></span><button data-k="2">▶</button><span></span><button data-k="3">▼</button><span></span></div>';
+     $('fctl').innerHTML='<div>Der Sicarius greift an – weiche aus! Tippe den gezeigten Pfeil:</div><div class="big">'+AR[want]+'</div><div class="arrows"><button data-k="1">◀</button><button data-k="0">▲</button><button data-k="3">▼</button><button data-k="2">▶</button></div>';
      const nxt=ok=>{if(lock||over)return;clearTimeout(timer);$('fctl').innerHTML='';if(ok?good():bad())return;pause(round);};
      $('fctl').querySelectorAll('button').forEach(b=>b.onclick=()=>nxt(+b.dataset.k===want));timer=setTimeout(()=>nxt(false),tm);};round();}
   else{const zw={leicht:34,mittel:24,schwer:16}[S.fight],sp={leicht:0.9,mittel:1.3,schwer:1.8}[S.fight];let pos=0,dir=1,zl=20;
