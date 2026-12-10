@@ -18,7 +18,7 @@ body{background:#f6c6e0 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
 .t{position:absolute;left:0;top:0;transition:transform .2s ease-out,opacity .22s,scale .22s;padding:2px}
 .t>div{width:100%;height:100%;border-radius:32%;display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:-.2px;white-space:nowrap;position:relative;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.45);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 12%,rgba(255,255,255,0) 34%),radial-gradient(circle at 50% 120%,var(--d) 0 45%,var(--m) 75%,var(--l));box-shadow:inset 0 -5px 8px rgba(0,0,0,.28),inset 0 4px 6px rgba(255,255,255,.45),0 3px 5px rgba(0,0,0,.45);border:2px solid var(--d)}
 .t>div::before{content:'';position:absolute;left:14%;top:7%;width:46%;height:22%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
-.d-om>div{--l:#8fd0ff;--m:#2f8ff0;--d:#1257b0}.d-a>div{--l:#ffa6d2;--m:#f0448f;--d:#a8155a}.d-on>div{--l:#a8f08a;--m:#3fb52e;--d:#1d7417}.d-k>div{--l:#ffd77a;--m:#ff9a1f;--d:#b45a00}.d-mix>div{--l:#d6b4ff;--m:#9a4ff0;--d:#5b1fa8}
+.c0>div{--l:#ff9a9a;--m:#e8312f;--d:#9e1412}.c1>div{--l:#ffc98a;--m:#ff8a1f;--d:#b04f00}.c2>div{--l:#fff08a;--m:#f2c400;--d:#9a7300}.c3>div{--l:#a8f08a;--m:#3fb52e;--d:#1d7417}.c4>div{--l:#8af0e6;--m:#14b8a6;--d:#0b6e64}.c5>div{--l:#8fd0ff;--m:#2f8ff0;--d:#1257b0}.c6>div{--l:#d6b4ff;--m:#9a4ff0;--d:#5b1fa8}.c7>div{--l:#ffa6d2;--m:#f0448f;--d:#a8155a}
 .t.jk>div{border:3px solid #ffd23f;box-shadow:inset 0 -5px 8px rgba(0,0,0,.28),inset 0 4px 6px rgba(255,255,255,.45),0 0 8px 2px #ffe680}
 .t.jk>div::after{content:"★";position:absolute;right:2px;top:-2px;font-size:14px;color:#ffe34d;text-shadow:0 0 3px #b45a00,0 0 2px #000}
 .t.sel>div{outline:4px solid #fff;outline-offset:-1px;filter:brightness(1.18);animation:wob .6s infinite}
@@ -69,18 +69,18 @@ const END={om:[['us',['NS']],['um',['AS']],['o',['BS']],['i',['NP']],['os',['AP'
  a:[['a',['NS','BS']],['am',['AS']],['ae',['NP']],['as',['AP']],['is',['BP']]],
  on:[['um',['NS','AS']],['o',['BS']],['a',['NP','AP']],['is',['BP']]],
  k:[['',['NS']],['em',['AS']],['e',['BS']],['es',['NP','AP']],['ibus',['BP']]]};
-const ALL=[];for(const d in WORDS)for(const s of WORDS[d])for(const [e,c] of END[d])ALL.push({w:s+e,c,d});
+const ALL=[];let LI=0;for(const d in WORDS)for(const s of WORDS[d]){const k='c'+(LI++%8);for(const [e,c] of END[d])ALL.push({w:s+e,c,d,k})}
 const SG=['NS','AS','BS'],SP=['NS','AS','BS','NP','AP','BP'];
 const LEVELS=[
- {t:'Singular',sub:'-us, -um, -am, -o',decl:['om','a'],cats:SG,joker:false,goals:{B:18,A:18},moves:10,
+ {t:'Singular',sub:'-us, -um, -am, -o',decl:['om','a'],cats:SG,joker:false,goals:{B:12,A:12},moves:12,
   info:'Tausche zwei Nachbarsteine. Liegen <b>drei Formen im gleichen Kasus</b> in einer Reihe, verschwinden sie.<br><span class="ex">amic<span class="e">o</span></span><span class="ex">serv<span class="e">o</span></span><span class="ex">equ<span class="e">o</span></span> = 3 × Ablativ'},
- {t:'Singular mit Jokern',sub:'serva und forum können zweierlei sein',decl:['om','a','on'],cats:SG,joker:true,goals:{B:24,N:18},moves:10,
+ {t:'Singular mit Jokern',sub:'serva und forum können zweierlei sein',decl:['om','a','on'],cats:SG,joker:true,goals:{B:15,N:12},moves:12,
   info:'Neu: <b>Joker ★</b>. Manche Formen sehen in zwei Kasus gleich aus:<br><span class="ex">serv<span class="e">a</span></span> Nominativ <i>oder</i> Ablativ<br><span class="ex">for<span class="e">um</span></span> Nominativ <i>oder</i> Akkusativ<br>Ein Joker passt in beide Reihen.'},
- {t:'Singular und Plural',sub:'a- und o-Deklination',decl:['om','a','on'],cats:SP,joker:true,goals:{B:21,A:15},moves:18,
+ {t:'Singular und Plural',sub:'a- und o-Deklination',decl:['om','a','on'],cats:SP,joker:true,goals:{B:15,A:12},moves:16,
   info:'Jetzt zählt auch der <b>Numerus</b>: Drei Steine passen nur zusammen, wenn Kasus <b>und</b> Numerus gleich sind.<br><span class="ex">serv<span class="e">is</span></span><span class="ex">vi<span class="e">is</span></span><span class="ex">for<span class="e">is</span></span> = 3 × Ablativ Plural'},
- {t:'Mit der 3. Deklination',sub:'clamor kommt dazu',decl:['om','a','on','k'],cats:SP,joker:true,goals:{B:24,A:18,N:18},moves:20,
+ {t:'Mit der 3. Deklination',sub:'clamor kommt dazu',decl:['om','a','on','k'],cats:SP,joker:true,goals:{B:15,A:12,N:12},moves:18,
   info:'Neu: die <b>3. Deklination</b>.<br><span class="ex">clamor<span class="e">e</span></span> Ablativ Sg. · <span class="ex">clamor<span class="e">ibus</span></span> Ablativ Pl.<br><span class="ex">clamor<span class="e">es</span></span> ist ein Joker (Nominativ oder Akkusativ Pl.).'},
- {t:'Meisterlevel',sub:'alles gemischt, wenig Züge',decl:['om','a','on','k'],cats:SP,joker:true,goals:{B:30,A:21,N:21},moves:22,
+ {t:'Meisterlevel',sub:'alles gemischt, wenig Züge',decl:['om','a','on','k'],cats:SP,joker:true,goals:{B:18,A:15,N:15},moves:18,
   info:'Alles gemischt. Plane deine Züge: Jeder Tausch ohne Dreier kostet einen Zug.'}];
 let S=null,g=[],ts=60,busy=false,sel=null,idc=0,sound=true,save={u:0,st:[],mode:'w'};
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.st)save=x}catch(e){}
@@ -89,10 +89,10 @@ const $=i=>document.getElementById(i),sleep=ms=>new Promise(r=>setTimeout(r,S&&S
 let ac=null;function beep(f,d,ty){if(!sound||(S&&S.fast))return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain();o.type=ty||'triangle';o.frequency.value=f;v.gain.value=.08;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function pool(L){if(save.mode!=='e')return ALL.filter(f=>L.decl.includes(f.d)&&f.c.every(x=>L.cats.includes(x)));
  const m={};const dd={};for(const d of L.decl)for(const [e,c] of END[d]){if(!e)continue;m[e]=m[e]||new Set();(dd[e]=dd[e]||new Set()).add(d==='on'?'om':d);c.forEach(x=>{if(L.cats.includes(x))m[e].add(x)})}
- return Object.keys(m).filter(e=>m[e].size).map(e=>({w:'-'+e,c:SP.filter(x=>m[e].has(x)),d:'e',k:dd[e].size>1?'mix':[...dd[e]][0]}))}
+ return Object.keys(m).filter(e=>m[e].size).map(e=>({w:'-'+e,c:SP.filter(x=>m[e].has(x)),d:'e'}))}
 function gen(L){return gen0(L)}
 function gen0(L){const cat=rnd(L.cats);let cand=pool(L).filter(f=>f.c.includes(cat)&&(L.joker||f.c.length===1));if(!cand.length)return gen(L);
- const plain=cand.filter(f=>f.c.length===1);if(plain.length&&Math.random()>.22)cand=plain;const f=rnd(cand);return{id:++idc,w:f.w,c:f.c,d:f.d,k:f.k||f.d,el:null}}
+ const plain=cand.filter(f=>f.c.length===1);if(plain.length&&Math.random()>.22)cand=plain;const f=rnd(cand);return{id:++idc,w:f.w,c:f.c,d:f.d,k:f.d==='e'?'c'+Math.floor(Math.random()*8):f.k,el:null}}
 function findRuns(){const out=[];for(const cat of SP){const has=(r,c)=>g[r][c]&&g[r][c].c.includes(cat);
  for(let r=0;r<R;r++){let s=0;for(let c=0;c<=C;c++){if(c===C||!has(r,c)){if(c-s>=3){const cells=[];for(let k=s;k<c;k++)cells.push([r,k]);out.push({cat,cells})}s=c+1}}}
  for(let c=0;c<C;c++){let s=0;for(let r=0;r<=R;r++){if(r===R||!has(r,c)){if(r-s>=3){const cells=[];for(let k=s;k<r;k++)cells.push([k,c]);out.push({cat,cells})}s=r+1}}}}
@@ -100,7 +100,7 @@ function findRuns(){const out=[];for(const cat of SP){const has=(r,c)=>g[r][c]&&
 function sw(a,b){const t=g[a[0]][a[1]];g[a[0]][a[1]]=g[b[0]][b[1]];g[b[0]][b[1]]=t}
 function findMove(){const res=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const [dr,dc] of [[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(r2>=R||c2>=C)continue;sw([r,c],[r2,c2]);const n=findRuns();sw([r,c],[r2,c2]);if(n.length)res.push([[r,c],[r2,c2],n])}return res}
 function fill(){do{g=Array.from({length:R},()=>Array(C).fill(null));for(let r=0;r<R;r++){for(let c=0;c<C;c++){let t,n=0;do{t=gen(S.L);g[r][c]=t;n++}while(n<40&&findRuns().length)}}}while(findRuns().length||!findMove().length)}
-function mk(t,r,c){const e=document.createElement('div');e.className='t d-'+t.k+(t.c.length>1?' jk':'');e.style.width=e.style.height=ts+'px';const i=document.createElement('div');i.textContent=t.w;i.style.fontSize=fs(t)+'px';e.appendChild(i);t.el=e;pos(t,r,c);e.addEventListener('pointerdown',ev=>down(ev,t));$('board').appendChild(e)}
+function mk(t,r,c){const e=document.createElement('div');e.className='t '+t.k+(t.c.length>1?' jk':'');e.style.width=e.style.height=ts+'px';const i=document.createElement('div');i.textContent=t.w;i.style.fontSize=fs(t)+'px';e.appendChild(i);t.el=e;pos(t,r,c);e.addEventListener('pointerdown',ev=>down(ev,t));$('board').appendChild(e)}
 const fs=t=>t.d==='e'?ts*.38:Math.max(9,Math.min(ts*.27,ts*1.3/t.w.length));
 function pos(t,r,c){t.r=r;t.c2=c;t.el.style.transform='translate('+c*ts+'px,'+r*ts+'px)'}
 function draw(){$('board').innerHTML='';for(let r=0;r<R;r++)for(let c=0;c<C;c++)mk(g[r][c],r,c)}
@@ -116,7 +116,7 @@ addEventListener('pointerup',ev=>{if(!dn||busy)return;const {t,x,y}=dn;dn=null;c
  else if(sel===t)clr();else{clr();sel=t;t.el.classList.add('sel');msg(desc(t))}});
 function clr(){if(sel)sel.el.classList.remove('sel');sel=null}
 async function trySwap(a,b){if(busy||S.over)return false;busy=true;const A=g[a[0]][a[1]],B=g[b[0]][b[1]];sw(a,b);pos(A,b[0],b[1]);pos(B,a[0],a[1]);await sleep(210);
- if(!findRuns().length){sw(a,b);pos(A,a[0],a[1]);pos(B,b[0],b[1]);S.moves--;S.miss++;beep(170,.25,'sawtooth');msg('Kein Dreier: '+desc(A)+', '+desc(B)+'.<br>Das kostet einen Zug.','bad');hud();await sleep(210);busy=false;end();return false}
+ if(!findRuns().length){sw(a,b);pos(A,a[0],a[1]);pos(B,b[0],b[1]);S.moves--;S.miss++;beep(170,.25,'sawtooth');msg('Kein Dreier: '+desc(A)+', '+desc(B)+'.<br>Achte auf die Endung, nicht auf die Farbe!','bad');hud();await sleep(210);busy=false;end();return false}
  S.moves--;await resolve();busy=false;end();return true}
 async function resolve(){let combo=0;while(true){const runs=findRuns();if(!runs.length)break;combo++;const seen=new Set(),lab=[];
  for(const run of runs){let n=0;for(const [r,c] of run.cells){const k=r+','+c;if(!seen.has(k)){seen.add(k);n++}}S.got[run.cat[0]]=(S.got[run.cat[0]]||0)+n;lab.push(run.cells.length+' × '+catName(run.cat)+': '+run.cells.map(([r,c])=>g[r][c].w).join(', '))}
@@ -124,11 +124,15 @@ async function resolve(){let combo=0;while(true){const runs=findRuns();if(!runs.
  for(const k of seen){const [r,c]=k.split(',').map(Number);g[r][c].el.classList.add('pop');burst(g[r][c],r,c)}hud();await sleep(260);
  for(const k of seen){const [r,c]=k.split(',').map(Number);g[r][c].el.remove();g[r][c]=null}
  for(let c=0;c<C;c++){let w=R-1;for(let r=R-1;r>=0;r--)if(g[r][c]){const t=g[r][c];g[r][c]=null;g[w][c]=t;pos(t,w,c);w--}
-  for(let r=w,k=1;r>=0;r--,k++){const t=gen(S.L);g[r][c]=t;mk(t,-k,c);t.el.getBoundingClientRect();pos(t,r,c)}}
+  for(let r=w,k=1;r>=0;r--,k++){let t,n=0;do{t=gen(S.L);g[r][c]=t;n++}while(n<30&&findRuns().length);mk(t,-k,c);t.el.getBoundingClientRect();pos(t,r,c)}}
+ if(findRuns().length&&Math.random()>CHAIN)defuse();
  await sleep(250)}}
-const COL={om:['#8fd0ff','#2f8ff0','#fff'],a:['#ffa6d2','#f0448f','#fff'],on:['#a8f08a','#3fb52e','#fff'],k:['#ffd77a','#ff9a1f','#fff'],mix:['#d6b4ff','#9a4ff0','#ffe34d']};
-function burst(t,r,c){if(S.fast)return;const b=$('board');for(let i=0;i<9;i++){const p=document.createElement('div');p.className='pt';const a=Math.random()*6.28,d=ts*(.6+Math.random()*.9);p.style.cssText='left:'+(c*ts+ts/2-5)+'px;top:'+(r*ts+ts/2-5)+'px;background:'+rnd(COL[t.k]||COL.mix)+';--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px';b.appendChild(p);setTimeout(()=>p.remove(),700)}}
+const COL={c0:['#ff9a9a','#e8312f','#fff'],c1:['#ffc98a','#ff8a1f','#fff'],c2:['#fff08a','#f2c400','#fff'],c3:['#a8f08a','#3fb52e','#fff'],c4:['#8af0e6','#14b8a6','#fff'],c5:['#8fd0ff','#2f8ff0','#fff'],c6:['#d6b4ff','#9a4ff0','#fff'],c7:['#ffa6d2','#f0448f','#fff']};
+function burst(t,r,c){if(S.fast)return;const b=$('board');for(let i=0;i<9;i++){const p=document.createElement('div');p.className='pt';const a=Math.random()*6.28,d=ts*(.6+Math.random()*.9);p.style.cssText='left:'+(c*ts+ts/2-5)+'px;top:'+(r*ts+ts/2-5)+'px;background:'+rnd(COL[t.k]||COL.c0)+';--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px';b.appendChild(p);setTimeout(()=>p.remove(),700)}}
 function praise(n,combo){if(S.fast)return;const w=combo>=3?'Mirabile!':combo===2||n>=5?'Optime!':n>=4?'Bene!':'';if(!w)return;const e=$('praise');e.textContent=w;e.classList.remove('on');e.getBoundingClientRect();e.classList.add('on');beep(990,.25,'sine')}
+const CHAIN=.2;
+function defuse(){for(let n=0;n<40;n++){const runs=findRuns();if(!runs.length)return;const run=runs[0],[r,c]=run.cells[Math.floor(run.cells.length/2)],t=g[r][c];
+ let x,m=0;do{x=gen(S.L);m++}while(m<30&&x.c.includes(run.cat));t.w=x.w;t.c=x.c;t.d=x.d;t.k=x.k;t.el.className='t '+t.k+(t.c.length>1?' jk':'');t.el.firstChild.textContent=t.w;t.el.firstChild.style.fontSize=fs(t)+'px'}}
 function won(){return Object.keys(S.L.goals).every(k=>S.got[k]>=S.L.goals[k])}
 function end(){if(S.over)return;hud();if(won()){S.over=true;const st=S.moves>=S.L.moves*.3?3:S.moves>=S.L.moves*.12?2:1;save.st[S.n]=Math.max(save.st[S.n]||0,st);save.u=Math.max(save.u,Math.min(S.n+1,LEVELS.length-1));store();beep(660,.15);setTimeout(()=>beep(880,.3),160);
   const last=S.n===LEVELS.length-1;card('<h1>'+(last?'Optime! Alle Level geschafft!':'Bene! Level '+(S.n+1)+' geschafft!')+'</h1><p style="font-size:34px;margin:0">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</p><p>Punkte: <b>'+S.pts+'</b> · Züge übrig: <b>'+S.moves+'</b> · Fehlgriffe: <b>'+S.miss+'</b></p>'+(last?'':'<p><button class="main" id="nx">Weiter zu Level '+(S.n+2)+'</button></p>')+'<p><button id="ag">Noch einmal</button> <button id="mn">Menü</button></p>');return}
@@ -137,7 +141,7 @@ function end(){if(S.over)return;hud();if(won()){S.over=true;const st=S.moves>=S.
 function card(h){$('card').innerHTML=h;$('ov').classList.add('on');const b=(i,f)=>{const e=$(i);if(e)e.onclick=f};b('nx',()=>intro(S.n+1));b('ag',()=>intro(S.n));b('mn',menu);b('go',()=>{$('ov').classList.remove('on')});b('ok',()=>{$('ov').classList.remove('on')})}
 function start(n,fast){S={n,L:LEVELS[n],moves:LEVELS[n].moves,got:{N:0,A:0,B:0},pts:0,miss:0,over:false,fast:!!fast};busy=false;sel=null;g=[];hud();layout();fill();draw();hud();msg('Tippe zwei Nachbarsteine an oder wische.')}
 function intro(n){start(n);const L=LEVELS[n];card('<h2>Level '+(n+1)+': '+L.t+'</h2><p>'+L.info+'</p><p><b>Dein Auftrag:</b> '+Object.keys(L.goals).map(k=>L.goals[k]+' × '+CN[k]).join(', ')+' in '+L.moves+' Zügen.</p><p><button class="main" id="go">Los!</button></p>')}
-function menu(){card('<h1>Tesserae</h1><p><b>Das Endungs-Mosaik</b> · Nominativ, Akkusativ, Ablativ</p><p>Lege drei Formen im gleichen Kasus in eine Reihe. Lies dazu die <span class="e">Endungen</span>!</p><p style="font-size:13.5px">Die Farbe zeigt nur die Deklination:<br><span class="lg" style="background:#f0448f"></span>a-Dekl.<span class="lg" style="background:#2f8ff0"></span>o-Dekl.<span class="lg" style="background:#3fb52e"></span>o-Dekl. Neutrum<span class="lg" style="background:#ff9a1f"></span>3. Dekl.<span class="lg" style="background:#9a4ff0"></span>mehrere</p><p>Steine: <button id="mw">ganze Wörter</button> <button id="me">nur Endungen</button></p><div class="lv">'+LEVELS.map((L,i)=>'<button data-n="'+i+'"'+(i>save.u?' disabled':'')+'><span><b>Level '+(i+1)+': '+L.t+'</b><br><small>'+L.sub+'</small></span><span>'+(i>save.u?'🔒':'⭐'.repeat(save.st[i]||0))+'</span></button>').join('')+'</div><div class="foot">Gymnasium St. Ursula Dorsten · Latein Klasse 7 · Prima 1, Lektion 4<br>Hintergrundbild mit KI (Gemini) erstellt</div>');
+function menu(){card('<h1>Tesserae</h1><p><b>Das Endungs-Mosaik</b> · Nominativ, Akkusativ, Ablativ</p><p>Lege drei Formen im gleichen Kasus in eine Reihe. Lies dazu die <span class="e">Endungen</span>!</p><p style="font-size:13.5px">🍬 Die Farben sind nur Zuckerguss: Gleiche Farbe heißt <b>nicht</b> gleicher Kasus. Es zählt allein die Endung!</p><p>Steine: <button id="mw">ganze Wörter</button> <button id="me">nur Endungen</button></p><div class="lv">'+LEVELS.map((L,i)=>'<button data-n="'+i+'"'+(i>save.u?' disabled':'')+'><span><b>Level '+(i+1)+': '+L.t+'</b><br><small>'+L.sub+'</small></span><span>'+(i>save.u?'🔒':'⭐'.repeat(save.st[i]||0))+'</span></button>').join('')+'</div><div class="foot">Gymnasium St. Ursula Dorsten · Latein Klasse 7 · Prima 1, Lektion 4<br>Hintergrundbild mit KI (Gemini) erstellt</div>');
  document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>intro(+b.dataset.n));
  const mb=()=>{$('mw').style.cssText=save.mode==='e'?'':'background:#1f4e8c;color:#fff';$('me').style.cssText=save.mode==='e'?'background:#1f4e8c;color:#fff':''};mb();$('mw').onclick=()=>{save.mode='w';store();mb();start(S.n)};$('me').onclick=()=>{save.mode='e';store();mb();start(S.n)}}
 $('bh').onclick=()=>{if(busy||!S||S.over)return;const m=findMove();if(!m.length)return;const want=m.filter(x=>x[2].some(r=>S.got[r.cat[0]]<(S.L.goals[r.cat[0]]||0)));const [a,b,n]=rnd(want.length?want:m);for(const p of [a,b]){const e=g[p[0]][p[1]].el;e.classList.remove('hint');e.getBoundingClientRect();e.classList.add('hint')}msg('Tipp: Hier entsteht ein Dreier im <b>'+catName(n[0].cat)+'</b>.')};
@@ -145,6 +149,6 @@ $('be').onclick=()=>card('<h2>Die Endungen</h2><table><tr><th></th><th>a-Dekl.</
 $('bs').onclick=()=>{sound=!sound;$('bs').textContent=sound?'🔊':'🔇'};
 $('bm').onclick=menu;
 addEventListener('resize',layout);
-window.__game={setMode(m){save.mode=m},get S(){return S},get g(){return g},findMove,trySwap,start,findRuns,LEVELS,ALL};
+window.__game={setChain(v){},setMode(m){save.mode=m},get S(){return S},get g(){return g},findMove,trySwap,start,findRuns,LEVELS,ALL};
 start(0);menu();
 </script></body></html>
